@@ -317,7 +317,7 @@ function drawAudiogram(odVA, odVO, oiVA, oiVO, containerId = 'audiogram-containe
     if (!container) return;
     container.innerHTML = '';
 
-    const width = 800, height = 500, padding = 50;
+    const width = 800, height = 500, padding = 70;
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     svg.id = "audiogram-svg";
@@ -334,15 +334,15 @@ function drawAudiogram(odVA, odVO, oiVA, oiVO, containerId = 'audiogram-containe
     dbLevels.forEach(db => {
         const y = yScale(db);
         gridHtml += `<line x1="${padding}" y1="${y}" x2="${width - padding}" y2="${y}" stroke="var(--border-color)" stroke-width="1"/>`;
-        gridHtml += `<text x="${padding - 15}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--text-color)">${db}</text>`;
+        gridHtml += `<text x="${padding - 20}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--text-color)">${db}</text>`;
     });
     FREQUENCIES.forEach(freq => {
         const x = xScale(freq);
         gridHtml += `<line x1="${x}" y1="${padding}" x2="${x}" y2="${height - padding}" stroke="var(--border-color)" stroke-width="1"/>`;
-        gridHtml += `<text x="${x}" y="${height - padding + 20}" text-anchor="middle" font-size="12" fill="var(--text-color)">${freq >= 1000 ? `${freq / 1000}K` : freq}</text>`;
+        gridHtml += `<text x="${x}" y="${height - padding + 25}" text-anchor="middle" font-size="12" fill="var(--text-color)">${freq >= 1000 ? `${freq / 1000}K` : freq}</text>`;
     });
-    gridHtml += `<text x="${padding / 2}" y="${height / 2}" transform="rotate(-90, ${padding / 2}, ${height / 2})" text-anchor="middle" font-weight="bold" fill="var(--text-color)">Intensidad (dB HL)</text>`;
-    gridHtml += `<text x="${width / 2}" y="${height - padding / 2.5}" text-anchor="middle" font-weight="bold" fill="var(--text-color)">Frecuencia (Hz)</text>`;
+    gridHtml += `<text x="${padding / 4}" y="${height / 2}" transform="rotate(-90, ${padding / 4}, ${height / 2})" text-anchor="middle" font-weight="bold" fill="var(--text-color)">Intensidad (dB HL)</text>`;
+    gridHtml += `<text x="${width / 2}" y="${height - padding / 6}" text-anchor="middle" font-weight="bold" fill="var(--text-color)">Frecuencia (Hz)</text>`;
     svg.innerHTML = gridHtml;
 
     container.appendChild(svg);

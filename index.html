@@ -18,27 +18,30 @@
 
     <div class="container">
         <header class="main-header">
-            <h1>AudioMetrica</h1>
+            <div class="header-content">
+                <h1>AudioMetrica</h1>
+                <p class="subtitle">Valoración Auditiva Profesional</p>
+            </div>
             <div class="theme-switcher">
-                <label for="theme-switch" class="theme-switch-label">Modo Oscuro</label>
+                <span class="theme-label">Modo</span>
                 <input type="checkbox" id="theme-switch" class="theme-switch-checkbox">
                 <label for="theme-switch" class="theme-switch-toggle"></label>
             </div>
         </header>
 
         <section class="section-card patient-info-section">
-            <h2>Datos del Paciente y Registros</h2>
-            <div class="input-group">
+            <h2>Datos del Paciente</h2>
+            <div class="input-group-row">
                 <div class="input-item">
-                    <label for="history-number">Nº de Historia:</label>
+                    <label for="history-number">Nº de Historia</label>
                     <input type="text" id="history-number" placeholder="Ej. 12345">
                 </div>
                 <div class="input-item">
-                    <label for="audiometry-date">Fecha de Audiometría:</label>
+                    <label for="audiometry-date">Fecha</label>
                     <input type="date" id="audiometry-date">
                 </div>
                 <div class="input-item">
-                    <label for="saved-audiometries">Cargar Audiometría Guardada:</label>
+                    <label for="saved-audiometries">Audiometrías Guardadas</label>
                     <div class="select-with-button">
                         <select id="saved-audiometries" onchange="loadSelectedAudiometry()">
                             <option value="">Seleccionar para cargar...</option>
@@ -48,7 +51,7 @@
                     </div>
                 </div>
             </div>
-            <div class="button-group">
+            <div class="button-group centered">
                 <button onclick="saveAudiometry()">💾 Guardar</button>
                 <button onclick="resetApplication()">🔄 Reiniciar</button>
                 <button onclick="exportData()">📤 Exportar</button>
@@ -115,15 +118,14 @@
                     </div>
                 </div>
             </div>
-            <div class="button-group">
-                <button onclick="calculateAndDisplay()">📊 Calcular Resultados</button>
+            <div class="button-group centered">
+                <button class="primary-btn" onclick="calculateAndDisplay()">📊 Calcular Resultados</button>
             </div>
         </section>
 
         <section class="section-card observations-section">
-            <h2>Observaciones y Comentarios</h2>
-            <textarea id="observations"
-                placeholder="Añada aquí sus notas, comentarios o conclusiones personalizadas para el informe..."></textarea>
+            <h2>Observaciones</h2>
+            <textarea id="observations" placeholder="Notas, comentarios o conclusiones del informe..."></textarea>
         </section>
 
         <section class="section-card results-section">
@@ -147,7 +149,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="button-group">
+            <div class="button-group centered">
                 <button onclick="copyTable()">📋 Copiar Tabla</button>
             </div>
         </section>
@@ -157,48 +159,48 @@
             <div id="audiogram-container">
                 <p>El audiograma se generará aquí tras calcular los resultados.</p>
             </div>
-            <div class="button-group">
+            <div class="button-group centered">
                 <button onclick="copyAudiogram()">📋 Copiar Gráfica</button>
             </div>
         </section>
 
-        <section class="section-card report-section" data-report-type="basic">
-            <h2>Informe Básico</h2>
-            <div id="basic-report-content" class="report-output report-content-html">El informe básico se generará aquí.
-            </div>
-            <div class="button-group">
-                <button onclick="copyBasicReport()">📋 Copiar Informe Básico</button>
-            </div>
-        </section>
+        <div class="reports-grid">
+            <section class="section-card report-section" data-report-type="basic">
+                <h2>Informe Básico</h2>
+                <div id="basic-report-content" class="report-output report-content-html">El informe básico se generará aquí.</div>
+                <div class="button-group centered">
+                    <button onclick="copyBasicReport()">📋 Copiar Informe</button>
+                </div>
+            </section>
 
-        <section class="section-card report-section" data-report-type="detailed">
-            <h2>Informe Detallado</h2>
-            <div id="detailed-report-content" class="report-output report-content-html">El informe detallado se generará
-                aquí.</div>
-            <div class="button-group">
-                <button onclick="copyDetailedReport()">📋 Copiar Informe Detallado</button>
-                <button onclick="printAudiometry()">🖨️ Imprimir Informe Completo</button>
-                <button onclick="scrollToTop()">⬆️ Volver al Inicio</button>
-            </div>
-        </section>
+            <section class="section-card report-section" data-report-type="detailed">
+                <h2>Informe Detallado</h2>
+                <div id="detailed-report-content" class="report-output report-content-html">El informe detallado se generará aquí.</div>
+                <div class="button-group centered">
+                    <button onclick="copyDetailedReport()">📋 Copiar Informe</button>
+                    <button onclick="printAudiometry()">🖨️ Imprimir Todo</button>
+                    <button onclick="resetApplication(); window.scrollTo({top: 0, behavior: 'smooth'});">🔄 Reiniciar App</button>
+                </div>
+            </section>
+        </div>
 
         <section class="section-card comparison-section">
             <h2>Comparación de Audiometrías</h2>
-            <div class="input-group">
+            <div class="input-group-row">
                 <div class="input-item">
-                    <label for="select-audiometry-compare-1">Audiometría Basal:</label>
+                    <label for="select-audiometry-compare-1">Audiometría Basal</label>
                     <select id="select-audiometry-compare-1">
-                        <option value="">Seleccionar Audiometría Basal</option>
+                        <option value="">Seleccionar...</option>
                     </select>
                 </div>
                 <div class="input-item">
-                    <label for="select-audiometry-compare-2">Audiometría de Seguimiento:</label>
+                    <label for="select-audiometry-compare-2">Audiometría de Seguimiento</label>
                     <select id="select-audiometry-compare-2">
-                        <option value="">Seleccionar Audiometría de Seguimiento</option>
+                        <option value="">Seleccionar...</option>
                     </select>
                 </div>
             </div>
-            <div class="button-group">
+            <div class="button-group centered">
                 <button onclick="compareAudiometries()">🔄 Comparar</button>
             </div>
 
@@ -215,10 +217,9 @@
 
             <div class="report-section">
                 <h3>Informe de Comparación</h3>
-                <div id="comparison-report-content" class="report-output report-content-html">El informe de comparación
-                    se generará aquí.</div>
-                <div class="button-group">
-                    <button onclick="copyComparisonReport()">📋 Copiar Informe Comparativo</button>
+                <div id="comparison-report-content" class="report-output report-content-html">El informe se generará tras comparar.</div>
+                <div class="button-group centered">
+                    <button onclick="copyComparisonReport()">📋 Copiar Informe</button>
                 </div>
             </div>
         </section>
@@ -233,21 +234,20 @@
     <!-- Print Modal -->
     <div id="print-modal" class="modal-overlay" style="display: none;">
         <div class="modal-content">
-            <h3>Seleccionar Contenido a Imprimir</h3>
+            <h3>Imprimir Informe</h3>
             <div class="print-options">
-                <label><input type="checkbox" id="print-patient-info" checked> Datos del Paciente</label>
-                <label><input type="checkbox" id="print-observations" checked> Observaciones</label>
-                <label><input type="checkbox" id="print-results-table" checked> Tabla de Resultados</label>
-                <label><input type="checkbox" id="print-audiogram" checked> Audiograma</label>
-                <label><input type="checkbox" id="print-basic-report" checked> Informe Básico</label>
-                <label><input type="checkbox" id="print-detailed-report"> Informe Detallado</label>
+                <label><input type="checkbox" id="print-patient-info" checked> Datos</label>
+                <label><input type="checkbox" id="print-observations"> Notas</label>
+                <label><input type="checkbox" id="print-results-table"> Tabla</label>
+                <label><input type="checkbox" id="print-audiogram" checked> Gráfica</label>
+                <label><input type="checkbox" id="print-basic-report"> Básico</label>
+                <label><input type="checkbox" id="print-detailed-report" checked> Detallado</label>
             </div>
-            <div class="button-group">
-                <button id="confirm-print-btn">🖨️ Imprimir</button>
+            <div class="button-group centered">
+                <button id="confirm-print-btn" class="primary-btn">🖨️ Imprimir</button>
                 <button id="cancel-print-btn">Cancelar</button>
             </div>
         </div>
     </div>
 </body>
-
 </html>
